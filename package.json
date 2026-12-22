@@ -1,0 +1,1 @@
+{"name":"glutmark","private":true,"type":"module","scripts":{"test":"node test/sim.mjs","start":"npx serve ."}}

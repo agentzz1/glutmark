@@ -1,0 +1,4 @@
+Characters, weapons and animations: KayKit Adventurers 1.0 and KayKit Skeletons 1.0
+Created by Kay Lousberg (www.kaylousberg.com), Creative Commons Zero (CC0)
+http://creativecommons.org/publicdomain/zero/1.0/
+Modified for GLUTMARK: unused animations removed, files repacked.
