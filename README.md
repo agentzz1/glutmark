@@ -7,4 +7,4 @@ Eigenständiges 3-gegen-3-MOBA für den Browser (Three.js, ohne Build-Schritt).
 - Lokal starten: `npx serve .`
 - Simulationstest: `npm test`
 
-Figuren und Animationen: [KayKit](https://kaylousberg.com) von Kay Lousberg, CC0. Karte, Texturen, Monster, Effekte und Ton entstehen im Code.
+Figuren, Animationen, Karte, Texturen, Effekte und Ton entstehen vollständig im Code.
