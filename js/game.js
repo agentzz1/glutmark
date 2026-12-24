@@ -108,7 +108,9 @@ export class Game{
   if(u.type=='hero'){if(u.bot){if((u.think-=dt)<=0){u.think=[.42,.24,.13][u.team?this.difficulty:1]+this.R()*.1;botThink(this,u);}}this.heroOrder(u,dt);}
   else if(u.type=='minion')this.minion(u,dt);else if(u.type=='tower')this.tower(u,dt);else if(u.type=='monster'||u.type=='boss')this.monster(u,dt);}
  heroOrder(u,dt){const o=u.order;if(!o){if(!u.bot&&!u.recall&&u.moving<=0){const t=this.closest(u,u.range+1,q=>q.type!='monster'&&q.type!='boss');if(t&&u.lastHurt>this.t-3)this.engage(u,t,dt);}return;}const root=this.has(u,'root');
-  if(o.t=='move'){if(!root&&this.follow(u,o.x,o.z,dt))u.order=null;}
+  // Laufstick: Richtung statt Ziel, an Hindernissen wird seitlich vorbeigeglitten
+  if(o.t=='dir'){if(!root)for(const a of[0,.6,-.6,1.15,-1.15]){const c=Math.cos(a),s=Math.sin(a),x=o.x*c-o.z*s,z=o.x*s+o.z*c;if(MAP.blocked(u.x+x*.45,u.z+z*.45)&&a!=-1.15)continue;this.step(u,u.x+x*3,u.z+z*3,dt);break;}}
+  else if(o.t=='move'){if(!root&&this.follow(u,o.x,o.z,dt))u.order=null;}
   else if(o.t=='attack'){const t=this.byId.get(o.id);if(!this.canHit(t)||this.has(t,'stealth')){u.order=null;return;}this.engage(u,t,dt);}
   else if(o.t=='amove'){const t=this.closest(u,Math.max(u.range+1.5,8),q=>q.type!='monster'&&q.type!='boss');if(t)this.engage(u,t,dt);else if(!root&&this.follow(u,o.x,o.z,dt))u.order=null;}}
  closest(u,r,f){let b=null,m=r;for(const t of this.units){if(t.team===u.team||t.dead||!this.canHit(t)||(f&&!f(t))||this.has(t,'stealth'))continue;const d=dist(u,t)-t.r;if(d<m){m=d;b=t;}}return b;}

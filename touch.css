@@ -1,0 +1,76 @@
+/* Handy im Querformat. Alles hängt an body.touch, der Desktop bleibt unberührt.
+   --l/--r/--b sind die sicheren Ränder neben Notch bzw. Dynamic Island. */
+:root{--sl:max(10px,env(safe-area-inset-left));--sr:max(10px,env(safe-area-inset-right));--sb:max(8px,calc(env(safe-area-inset-bottom) - 6px));--st:max(6px,env(safe-area-inset-top))}
+body.touch{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;position:fixed;inset:0}
+body.touch button{touch-action:manipulation}
+#touch,#rotate,#fps{display:none}
+body.touch #touch{display:block}
+#fps{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:40;font:11px/1.4 ui-monospace,monospace;color:#9fe8a0;pointer-events:none;text-shadow:0 1px 2px #000}#fps.on{display:block}
+
+/* Hochkant: bitte drehen */
+@media(orientation:portrait){body.touch #rotate{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;background:radial-gradient(circle at 50% 55%,#33190d,#0b0908 65%);padding:24px}}
+#rotate i{width:54px;height:96px;border:3px solid var(--g);border-radius:10px;animation:turn 2.6s ease-in-out infinite}
+#rotate b{font:600 21px "Palatino Linotype",Palatino,Georgia,serif;color:#ffe2b3}
+@keyframes turn{0%,25%{transform:none}60%,100%{transform:rotate(-90deg)}}
+
+/* Startbild */
+body.touch #menu{background:linear-gradient(90deg,#0b0908f0,#0b0908c4 36%,transparent 60%),linear-gradient(0deg,#0b0908e0,transparent 34%)}body.touch #menu header{left:var(--sl);top:var(--st)}body.touch #menu h1{font-size:27px}body.touch #menu header p{font-size:12px;margin:0}
+body.touch #info{left:var(--sl);top:calc(var(--st) + 58px);width:min(400px,50vw)}
+body.touch #info h2{font-size:22px;display:inline-block;margin-right:10px}body.touch #info>b{font-size:13px}body.touch #info em{font-size:12px;margin:1px 0 6px}
+body.touch #info{display:grid;grid-template-columns:auto 1fr;align-items:baseline}body.touch #info em{grid-column:1/-1}
+body.touch #info .abs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+body.touch #info .ab{margin:0;grid-template-columns:30px 1fr;gap:8px}body.touch #info .ab svg{width:30px;height:30px}
+body.touch #info .ab b{font-size:12.5px;line-height:1.2}body.touch #info .ab span{display:block;font-size:11px;line-height:1.25}
+body.touch #pick{left:var(--sl);bottom:var(--sb);transform:none;gap:7px}
+body.touch #pick button{width:auto;min-width:98px;min-height:48px;padding:6px 11px}body.touch #pick b{font-size:15px}body.touch #pick span{display:block;font-size:10.5px;white-space:nowrap}
+body.touch #go{right:var(--sr);bottom:var(--sb);font-size:16px;padding:0 20px;height:52px}
+body.touch #opts{right:var(--sr);top:var(--st);gap:8px}body.touch #opts select{height:36px;font-size:16px;padding:0 8px}body.touch #opts label{font-size:11px}
+#a2hs{display:none}body.touch #a2hs.on{display:block;position:absolute;right:var(--sr);top:calc(var(--st) + 62px);max-width:210px;font-size:11px;line-height:1.35;color:#cdb594;text-align:right}
+
+/* Anzeigen im Spiel */
+body.touch #top{padding:2px 14px 4px;gap:13px;font-size:14px;top:0}body.touch #top b{font-size:18px;min-width:20px}
+body.touch #team,body.touch #stats,body.touch #tip,body.touch #items,body.touch .a kbd{display:none}
+body.touch #map{left:var(--sl);top:var(--st);right:auto;bottom:auto;width:138px;height:90px;border-width:1px;touch-action:none}
+body.touch #feed{right:var(--sr);top:calc(var(--st) + 48px);gap:3px}body.touch #feed div{font-size:11.5px;padding:3px 8px}body.touch #feed div:nth-child(n+4){display:none}
+body.touch #ann{font-size:22px;top:15%}body.touch #msg{bottom:calc(var(--sb) + 98px);font-size:14px}
+body.touch #bless{bottom:calc(var(--sb) + 74px);font-size:12px;white-space:nowrap}body.touch #dead{font-size:25px;top:32%}
+body.touch #rec{bottom:calc(var(--sb) + 58px);width:190px;height:16px}
+body.touch #bot,body.touch #mid,body.touch #inv{display:contents}
+body.touch #por{position:absolute;left:calc(50% - 136px);bottom:var(--sb);width:42px;height:42px;pointer-events:none}body.touch #por canvas{width:42px;height:42px;border-width:1px}
+body.touch #lvl{min-width:20px;height:20px;font-size:12px;right:-6px;bottom:-5px}body.touch #xp{left:-6px;max-height:42px}
+body.touch .hb{position:absolute;left:calc(50% - 84px);width:176px;height:17px;bottom:calc(var(--sb) + 17px);pointer-events:none}body.touch .hb.mp{height:12px;bottom:var(--sb);margin:0}
+body.touch .hb span{font-size:10.5px}
+body.touch #gold{position:absolute;right:calc(var(--sr) + 96px);top:var(--st);width:auto;min-width:84px;height:40px;pointer-events:auto;font-size:14px;background:var(--p)}
+
+/* Laufstick */
+#stick{position:absolute;left:0;top:calc(var(--st) + 98px);bottom:0;width:44%;pointer-events:auto;touch-action:none}
+#sb{position:fixed;left:-54px;top:-54px;width:108px;height:108px;border-radius:50%;border:2px solid #ffd9a04d;background:radial-gradient(circle,#ffb06a1f,#0b090866);transform:translate(calc(var(--sl) + 88px),calc(100vh - 88px));transform:translate(calc(var(--sl) + 88px),calc(100dvh - 88px));opacity:.5;transition:opacity .15s;pointer-events:none}
+#sb.on{opacity:1}#sk{position:absolute;left:29px;top:29px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#ffd9a0,#b5571d);box-shadow:0 2px 8px #000a}
+
+/* Rechte Hand: Angriff in der Ecke, Fähigkeiten im Bogen darum */
+#tatk,#thome,#tcancel,#tbar button{position:absolute;display:grid;place-items:center;border-radius:50%;padding:0;pointer-events:auto;touch-action:none}
+#tatk{right:calc(var(--sr) + 6px);bottom:calc(var(--sb) + 4px);width:80px;height:80px;background:radial-gradient(circle at 42% 34%,#e2782f,#7a2a0c);border:2px solid #ffc890;color:#fff3df}#tatk svg{width:38px;height:38px}#tatk.on{filter:brightness(1.35);transform:scale(.95)}
+#thome{right:calc(var(--sr) + 218px);bottom:calc(var(--sb) + 104px);width:44px;height:44px;background:var(--p);color:#bcd8ff}#thome svg{width:22px;height:22px}#thome.off{opacity:.3}
+#tcancel{right:calc(var(--sr) + 14px);top:calc(var(--st) + 52px);width:62px;height:62px;background:#3a0f0ccc;border:2px solid #ff8a70;color:#ffc4b4;z-index:3}#tcancel svg{width:28px;height:28px}#tcancel.on{background:#c0341e;color:#fff;transform:scale(1.12)}
+#tbar{position:absolute;right:var(--sr);top:var(--st);display:flex;gap:8px}#tbar button{position:static;width:40px;height:40px;background:var(--p)}#tbar svg{width:20px;height:20px}
+#tbuy{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 48px);height:42px;padding:0 16px;white-space:nowrap;pointer-events:auto;background:linear-gradient(#a8741f,#6d430d);border-color:#ffd672;color:#fff3d0;font-weight:600}
+body.touch .a{position:absolute;width:56px;height:56px;border-radius:50%;border:2px solid #8a6a45;pointer-events:auto;touch-action:none;right:calc(var(--sr) + 46px + var(--x) - 28px);bottom:calc(var(--sb) + 44px + var(--y) - 28px)}
+body.touch .a svg{border-radius:50%}body.touch .a u{border-radius:50%}body.touch .a em{font-size:18px}
+body.touch .a[data-i="0"]{--x:112px;--y:-8px}body.touch .a[data-i="1"]{--x:97px;--y:55px}body.touch .a[data-i="2"]{--x:53px;--y:99px}body.touch .a[data-i="3"]{--x:-10px;--y:113px}
+body.touch .a[data-i="3"]{width:62px;height:62px;border-color:#d9a55c}
+body.touch .a.s{width:44px;height:44px;right:calc(var(--sr) + 218px);bottom:var(--sb);align-self:auto}body.touch .a.s[data-i="5"]{bottom:calc(var(--sb) + 52px)}
+body.touch .a.on{border-color:#fff3df;filter:brightness(1.25)}
+body.touch .a .r{bottom:-3px;gap:2px}body.touch .a .r i{width:8px;height:4px;border-radius:2px}
+body.touch .a .up{width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;left:auto;top:auto;transform:none;display:grid;place-items:center;touch-action:manipulation}
+/* unsichtbar größere Trefferfläche für den Lernknopf */
+body.touch .a .up::after{content:"";position:absolute;inset:-6px}
+body.touch .a[data-i="0"] .up{left:-30px;top:-14px}body.touch .a[data-i="1"] .up{left:-26px;top:-20px}body.touch .a[data-i="2"] .up{left:-14px;top:-28px}body.touch .a[data-i="3"] .up{left:14px;top:-36px}
+
+/* Fenster */
+body.touch .panel{top:50%;max-height:calc(100dvh - 16px);max-width:calc(100vw - var(--sl) - var(--sr) - 8px);padding:12px 16px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+body.touch .panel h2{font-size:18px;margin-bottom:8px}body.touch #shop .g{grid-template-columns:repeat(3,1fr);gap:6px}body.touch .it{padding:6px;gap:8px;touch-action:pan-y}body.touch .it>div{font-size:13px;line-height:1.25}
+body.touch .close{position:sticky;top:0;float:right;width:44px;height:40px;padding:0;font-size:20px;z-index:2}
+body.touch .own{display:flex;gap:6px;margin:0 0 8px;align-items:center;font-size:12px;color:#a99378}body.touch .own button{width:40px;height:40px;padding:0;font-size:19px}
+body.touch td,body.touch th{padding:5px 10px;font-size:13px}body.touch table{min-width:520px}
+body.touch #esc{width:470px}body.touch #esc p{margin:4px 0;font-size:13px;align-items:center}body.touch #esc button{min-height:42px}body.touch #esc input{height:30px}
+body.touch #end{gap:12px;background:#0b0908e0}body.touch #end h1{font-size:52px}body.touch #end button{min-height:46px;padding:0 22px}
